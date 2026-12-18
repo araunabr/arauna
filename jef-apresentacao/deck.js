@@ -44,5 +44,6 @@ let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:
 // parallax
 if(!reduced)addEventListener('pointermove',e=>{const s=slides[cur],b=$('[data-px]',s);if(!b)return;const k=+b.dataset.px;b.style.transform=`translate(${(e.clientX/innerWidth-.5)*-k}px,${(e.clientY/innerHeight-.5)*-k}px) scale(1.05)`});
 const h=parseInt(location.hash.slice(1));go(h>=1&&h<=N?h-1:0,0);slides[cur].classList.add('on');
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n>=1&&n<=N&&n-1!==cur)go(n-1,0)});
 window.__deck={go,next,prev,N,st,get cur(){return cur},showAll(){step=99;paint()}};
 })();
