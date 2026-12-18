@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>JEF.FPV — experiência do site</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0b0c0b;color:#f2f1ec;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,48px);background:linear-gradient(#000a,#0000)}
+nav b{letter-spacing:.2em;font-size:14px}nav a{color:#f2f1ec;text-decoration:none;font-size:14px;margin-left:20px;opacity:.8}nav a:hover{opacity:1}
+.hero{position:relative;height:100vh;min-height:520px;display:flex;align-items:flex-end;overflow:hidden}.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#0b0c0bf0)}.hero div{position:relative;z-index:2;padding:clamp(20px,6vw,80px)}
+h1{font-size:clamp(44px,9vw,140px);line-height:.92;letter-spacing:-.06em;margin:0 0 14px}.sub{max-width:46ch;opacity:.8;margin:0}
+section.p{padding:clamp(48px,9vw,120px) clamp(16px,5vw,80px)}h2{font-size:clamp(28px,4.4vw,64px);letter-spacing:-.05em;margin:0 0 28px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.t{aspect-ratio:16/9;border:0;border-radius:6px;background:#181a18 center/cover;color:#fff;font:inherit;cursor:pointer;display:flex;align-items:flex-end;padding:12px;text-align:left;transition:transform .3s}.t:hover{transform:scale(1.02)}
+.t span{background:#000a;padding:4px 10px;border-radius:99px;font-size:13px}
+.ct{background:#f2f1ec;color:#111}.ct p{max-width:50ch}.ct .b{display:inline-block;padding:13px 22px;border-radius:99px;background:#111;color:#d9ef6d;font-weight:700;opacity:.55}
+.note{font-size:12px;opacity:.6;margin-top:10px}
+#bk{position:fixed;left:16px;bottom:16px;z-index:6;background:#d9ef6d;color:#111;padding:10px 16px;border-radius:99px;font-weight:700;font-size:14px;text-decoration:none}
+#m{position:fixed;inset:0;background:#000e;z-index:9;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}#m.o{display:flex}#m video{max-width:92vw;max-height:78vh;background:#000}#m button{background:#d9ef6d;border:0;border-radius:99px;padding:10px 20px;font-weight:700;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #d9ef6d;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<nav><b>JEF.FPV</b><div><a href="#portfolio">Portfólio</a><a href="#contato">Contato</a></div></nav>
+<header class="hero"><video muted loop playsinline autoplay preload="auto" poster="assets/media/stills/08-fogos.jpg" src="assets/media/08-Exposaj.mp4"></video><div><h1>Muito além<br>do voo.</h1><p class="sub">Imagens aéreas FPV, drones estabilizados e câmeras convencionais. Salvador, Bahia.</p></div></header>
+<section class="p" id="portfolio"><h2>Portfólio</h2><div class="g"><button class="t" data-f="01-porsche-off-road" style="background-image:url(assets/media/01-porsche-off-road.jpg)"><span>Porsche Off Road</span></button><button class="t" data-f="02-Final-Baianao-2026" style="background-image:url(assets/media/02-Final-Baianao-2026.jpg)"><span>Final Baianão 2026</span></button><button class="t" data-f="03-Video-porsche-natal" style="background-image:url(assets/media/03-Video-porsche-natal.jpg)"><span>Porsche Natal</span></button><button class="t" data-f="04-corre-cirstao" style="background-image:url(assets/media/04-corre-cirstao.jpg)"><span>Corre Cristão</span></button><button class="t" data-f="05-bispo-igreja" style="background-image:url(assets/media/05-bispo-igreja.jpg)"><span>Bispo & Igreja</span></button><button class="t" data-f="06-sunset-gospel" style="background-image:url(assets/media/06-sunset-gospel.jpg)"><span>Sunset Gospel</span></button><button class="t" data-f="07-Sollares-sun-Beach" style="background-image:url(assets/media/07-Sollares-sun-Beach.jpg)"><span>Sollares Sun Beach</span></button><button class="t" data-f="08-Exposaj" style="background-image:url(assets/media/08-Exposaj.jpg)"><span>Exposaj</span></button></div></section>
+<section class="p ct" id="contato"><h2>Vamos filmar o seu próximo projeto.</h2><p>Conte a ideia e o prazo. A resposta chega pelo WhatsApp.</p><span class="b" aria-disabled="true">Falar pelo WhatsApp</span><p class="note">Demonstração visual — o contato fica inativo nesta apresentação.</p></section>
+<a id="bk" href="index.html">← Voltar à apresentação</a>
+<div id="m" role="dialog" aria-label="Player"></div>
+<script>
+const m=document.getElementById('m');function c(){m.classList.remove('o');m.innerHTML=''}
+document.querySelectorAll('.t').forEach(b=>b.onclick=()=>{const f=b.dataset.f;m.innerHTML='<video controls playsinline poster="assets/media/'+f+'.jpg"><source src="assets/media/'+f+'.mp4" type="video/mp4"></video><button>Fechar (Esc)</button>';m.classList.add('o');m.querySelector('button').onclick=c;m.querySelector('video').play().catch(()=>{})});
+addEventListener('keydown',e=>{if(e.key==='Escape')c()});
+</script></body></html>

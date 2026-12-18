@@ -36,11 +36,11 @@ const vs=$('#vs');
 const col=k=>{const v=VS[k];return `<div class="vcol"><h3>${v.t}</h3><div class="stage mini2 static ${k==='B'?'merged':''}">${win('jefpv.com','FPV','08-fogos')}${win(k==='B'?'jefpv.com':'segundo domínio','Filmmaker','04-retrato')}</div><div><h4>Vantagens</h4><ul>${v.p.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Desvantagens</h4><ul>${v.c.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`};
 function pick(p){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));vs.className='vs m-reveal vis'+(p==='AB'?'':' one');vs.innerHTML=p==='AB'?col('A')+col('B'):col(p)}
 $$('.tabs button').forEach(b=>b.onclick=()=>pick(b.dataset.p));pick('A');vs.classList.remove('vis');
-// memories mock
-const mv=$('#memVid'),mi=$('#memItems'),CL=[['03-Video-porsche-natal','Filme principal'],['05-bispo-igreja','Vídeo 02'],['02-Final-Baianao-2026','Vídeo 03']];
-CL.forEach(([f,t],i)=>{const li=document.createElement('li');li.innerHTML=`<button style="background-image:linear-gradient(180deg,#0000,#000b),url(${M}${f}.jpg)" ${i?'':'aria-current="true"'}>${t}</button>`;li.firstChild.onclick=()=>{$$('button',mi).forEach(b=>b.removeAttribute('aria-current'));li.firstChild.setAttribute('aria-current','true');mv.pause();mv.poster=`${M}${f}.jpg`;mv.src=`${M}${f}.mp4`;mv.dataset.f=f;$('.play').hidden=false;mv.controls=false};mi.appendChild(li)});
-const dl=document.createElement('li');dl.innerHTML='<div class="dl">Arquivos finais<br>autorizados ↓</div>';mi.appendChild(dl);mv.dataset.f=CL[0][0];
-$('.play').onclick=()=>{if(!mv.src||!mv.src.includes(mv.dataset.f))mv.src=`${M}${mv.dataset.f}.mp4`;mv.play();mv.controls=true;$('.play').hidden=true};
+// memories mock (uma única produção, capítulos do mesmo filme)
+const mv=$('#memVid'),mi=$('#memItems'),CAP=[['03-Video-porsche-natal','Filme principal',0],['stills/03-cap2','Capítulo 2',5],['stills/03-cap3','Capítulo 3',9]];
+CAP.forEach(([f,t,s],i)=>{const li=document.createElement('li');li.innerHTML=`<button style="background-image:linear-gradient(180deg,#0000,#000b),url(${M}${f}.jpg)" ${i?'':'aria-current="true"'}>${t}</button>`;li.firstChild.onclick=()=>{$$('button',mi).forEach(b=>b.removeAttribute('aria-current'));li.firstChild.setAttribute('aria-current','true');const go=()=>{mv.currentTime=s;mv.play();mv.controls=true;$('.play').hidden=true};mv.readyState>0?go():(mv.addEventListener('loadedmetadata',go,{once:true}),mv.load())};mi.appendChild(li)});
+const dl=document.createElement('li');dl.innerHTML='<div class="dl">Arquivos finais<br>autorizados ↓</div>';mi.appendChild(dl);
+$('.play').onclick=()=>{mv.play();mv.controls=true;$('.play').hidden=true};
 // modal player
 const modal=document.createElement('div');modal.id='modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-label','Player');document.body.appendChild(modal);
 function play(f){spotStop();modal.innerHTML=`<video controls playsinline preload="metadata" poster="${M}${f}.jpg"><source src="${M}${f}.mp4" type="video/mp4"></video><p class="miss" hidden>Arquivo não encontrado em assets/media.</p><button>Fechar (Esc)</button>`;const v=$('video',modal);$('source',v).onerror=()=>{v.hidden=true;$('.miss',modal).hidden=false};modal.classList.add('open');$('button',modal).focus();$('button',modal).onclick=closeM;v.play().catch(()=>{})}
@@ -73,11 +73,19 @@ function go(i,s=0){i=Math.max(0,Math.min(N-1,i));if(i===cur&&slides[cur].classLi
 function next(){if(step<st[cur]){step++;paint()}else if(cur<N-1)go(cur+1,0)}
 function prev(){if(step>0){step--;paint()}else if(cur>0)go(cur-1,st[cur-1])}
 function ui(){$('#counter').textContent=`${cur+1} / ${N}`;$('#progress i').style.width=((cur+1)/N*100)+'%';$$('#chapters button').forEach((b,i)=>b.classList.toggle('cur',i===cur));try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+
+/* manutenção */
+const mt=$('#maint'),PL=[['Correções de falhas relacionadas ao escopo entregue','Atualizações de conteúdo contratadas separadamente'],['Até 30 minutos mensais de atendimento e execução','Inclusão de até dois vídeos prontos, dentro da franquia','Pequenas atualizações de conteúdo'],['Até 60 minutos mensais de atendimento e execução','Inclusão de até quatro vídeos prontos, dentro da franquia','Pequenas atualizações de conteúdo','Revisão técnica mensal dentro da franquia']];
+function plan(i){$$('.plans button',mt).forEach(b=>b.setAttribute('aria-checked',+b.dataset.pl===i));$('#pdet').innerHTML=PL[i].map(x=>`<li>${x}</li>`).join('')}
+$$('.plans button',mt).forEach(b=>b.onclick=()=>plan(+b.dataset.pl));plan(0);
+let mtOpener=null;function maintOpen(e){mtOpener=e;mt.hidden=false;$('.mclose',mt).focus()}function maintClose(){mt.hidden=true;if(mtOpener)mtOpener.focus()}
+$$('[data-maint]').forEach(b=>b.onclick=()=>maintOpen(b));$('.mclose',mt).onclick=maintClose;mt.addEventListener('click',e=>{if(e.target===mt)maintClose()});
 /* ---------- controls ---------- */
 const ch=$('#chapters');let last='';slides.forEach((s,i)=>{if(s.dataset.ch!==last){last=s.dataset.ch;const h=document.createElement('h5');h.textContent=last;ch.appendChild(h)}const b=document.createElement('button');b.textContent=`${i+1}. ${s.dataset.t}`;b.onclick=()=>{ch.hidden=true;go(i)};ch.appendChild(b)});
 $('#btnMenu').onclick=()=>{ch.hidden=!ch.hidden};$('#btnNext').onclick=next;$('#btnPrev').onclick=prev;
 function fs(){document.fullscreenElement?document.exitFullscreen():root.requestFullscreen&&root.requestFullscreen().catch(()=>{})}$('#btnFs').onclick=fs;
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.tabs,#modal,#memMock')&&(e.key===' '||e.key==='Enter'))return;
+addEventListener('keydown',e=>{if(!mt.hidden){if(e.key==='Escape')maintClose();return}
+ if(e.target.closest&&e.target.closest('.tabs,#modal,#memMock,.maint-btn')&&(e.key===' '||e.key==='Enter'))return;
  if(e.key==='Escape'){if(modal.classList.contains('open'))closeM();else ch.hidden=true;return}
  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev()}
  else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1,st[N-1]);else if(e.key==='f'||e.key==='F')fs();else if(e.key==='c'||e.key==='C')ch.hidden=!ch.hidden});
